@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto de Havaianas 🩴☀️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        havaianas: {
+                            blue: '#009FE3',
+                            darkBlue: '#0077B6',
+                            turquoise: '#00B4D8',
+                            yellow: '#FFD100',
+                            coral: '#FF5A5F',
+                            sand: '#FFFDF7',
+                            mint: '#06D6A0'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(-3deg)' },
+                            '50%': { transform: 'translateY(-6px) rotate(3deg)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.85)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(180deg, #E0F7FA 0%, #FFFDF7 45%, #FFF8E7 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Padrão sutil de ondas de praia no topo */
+        .beach-header {
+            background: linear-gradient(135deg, #009FE3 0%, #00B4D8 60%, #48CAE4 100%);
+        }
+        /* Barra de rolagem customizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BAE6FD;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-havaianas-yellow selection:text-slate-900">
+
+    <!-- Notificação Toast Flutuante (Substitui alert()) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Modal de Confirmação Customizado (Substitui confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-sky-100 animate-pop">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4 mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                </svg>
+            </div>
+            <h3 id="confirm-title" class="font-display font-bold text-lg text-center text-slate-800 mb-2">Tem certeza?</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 text-center mb-6">Esta ação não poderá ser desfeita.</p>
+            <div class="flex gap-3">
+                <button id="confirm-cancel-btn" class="flex-1 py-3 px-4 rounded-2xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
+                    Cancelar
+                </button>
+                <button id="confirm-ok-btn" class="flex-1 py-3 px-4 rounded-2xl font-semibold text-white bg-havaianas-coral hover:bg-red-500 active:scale-95 transition shadow-md shadow-red-200">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Principal Temático de Verão -->
+    <header class="beach-header text-white pt-7 pb-12 px-4 rounded-b-[2.5rem] shadow-lg relative overflow-hidden">
+        <!-- Elementos decorativos de fundo (Sol e Ondas) -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-havaianas-yellow/25 rounded-full blur-xl pointer-events-none"></div>
+        <div class="absolute bottom-2 left-4 w-24 h-24 bg-white/10 rounded-full blur-lg pointer-events-none"></div>
+
+        <div class="max-w-xl mx-auto flex flex-col items-center text-center relative z-10">
+            <!-- Ilustração SVG Exclusiva de Par de Chinelos Havaianas -->
+            <div class="bg-white/20 backdrop-blur-md p-3.5 rounded-3xl mb-3 shadow-inner border border-white/30 animate-float">
+                <svg class="w-14 h-14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Chinelo Esquerdo (Amarelo Solar) -->
+                    <g transform="rotate(-14 35 50)">
+                        <rect x="18" y="14" width="30" height="72" rx="15" fill="#FFD100" stroke="#FFFFFF" stroke-width="3"/>
+                        <!-- Tira do chinelo -->
+                        <path d="M21 44 C21 30, 33 26, 33 26 C33 26, 45 30, 45 44" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <circle cx="33" cy="27" r="3" fill="#FFFFFF"/>
+                    </g>
+                    <!-- Chinelo Direito (Azul Turquesa / Branco) -->
+                    <g transform="rotate(14 65 50)">
+                        <rect x="52" y="14" width="30" height="72" rx="15" fill="#FFFFFF" stroke="#0077B6" stroke-width="3"/>
+                        <!-- Tira do chinelo -->
+                        <path d="M55 44 C55 30, 67 26, 67 26 C67 26, 79 30, 79 44" stroke="#009FE3" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <circle cx="67" cy="27" r="3" fill="#FFD100"/>
+                    </g>
+                </svg>
+            </div>
+
+            <span class="inline-block bg-havaianas-yellow text-slate-900 font-display font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-2">
+                Edição Verão &amp; Praia ☀️
+            </span>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight drop-shadow-sm">
+                Amigo Secreto Havaianas
+            </h1>
+            <p class="text-sky-50 text-sm sm:text-base mt-1 max-w-md">
+                Sorteio sem repetição com numeração e cor favorita direto no celular!
+            </p>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="max-w-xl mx-auto px-4 -mt-6 pb-16 relative z-20">
+
+        <!-- ===================================================================== -->
+        <!-- VISÃO 1: ORGANIZADOR (CADASTRO E GERENCIAMENTO DO SORTEIO)            -->
+        <!-- ===================================================================== -->
+        <section id="organizer-view" class="space-y-6">
+
+            <!-- Card de Cadastro / Edição de Participante -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-sky-900/5 border border-sky-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="form-title" class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-sky-100 text-havaianas-blue flex items-center justify-center text-base">➕</span>
+                        Adicionar Participante
+                    </h2>
+                    <button type="button" id="load-sample-btn" class="text-xs font-semibold text-havaianas-darkBlue bg-sky-50 hover:bg-sky-100 px-3 py-2 rounded-xl transition active:scale-95">
+                        ✨ Carregar Exemplo
+                    </button>
+                </div>
+
+                <form id="participant-form" class="space-y-4">
+                    <input type="hidden" id="edit-id" value="">
+
+                    <!-- Campo Nome -->
+                    <div>
+                        <label for="input-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                            Nome do Participante *
+                        </label>
+                        <input type="text" id="input-name" required placeholder="Ex: Mariana Silva"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-havaianas-blue focus:border-transparent transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Campo Numeração da Havaiana -->
+                        <div>
+                            <label for="select-size" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                Numeração Havaiana *
+                            </label>
+                            <select id="select-size"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-havaianas-blue transition">
+                                <option value="33/34">33/34</option>
+                                <option value="35/36">35/36</option>
+                                <option value="37/38" selected>37/38</option>
+                                <option value="39/40">39/40</option>
+                                <option value="41/42">41/42</option>
+                                <option value="43/44">43/44</option>
+                                <option value="45/46">45/46</option>
+                                <option value="custom">Outro tamanho...</option>
+                            </select>
+                            <input type="text" id="input-custom-size" placeholder="Digite a numeração"
+                                class="hidden mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-havaianas-blue transition">
+                        </div>
+
+                        <!-- Campo Cor Desejada -->
+                        <div>
+                            <label for="select-color" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                Cor Desejada *
+                            </label>
+                            <select id="select-color"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-havaianas-blue transition">
+                                <option value="Branca">⚪ Branca Clássica</option>
+                                <option value="Preta">⚫ Preta</option>
+                                <option value="Azul Marinho">🔵 Azul Marinho</option>
+                                <option value="Azul Turquesa">🩵 Azul Turquesa</option>
+                                <option value="Rosa Ballet">🌸 Rosa Ballet</option>
+                                <option value="Amarela">🟡 Amarela Solar</option>
+                                <option value="Dourada">✨ Dourada / Rose Gold</option>
+                                <option value="Verde Água">🟢 Verde Água</option>
+                                <option value="Coral">🪸 Coral / Vermelha</option>
+                                <option value="custom">Outra cor...</option>
+                            </select>
+                            <input type="text" id="input-custom-color" placeholder="Digite a cor desejada"
+                                class="hidden mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-havaianas-blue transition">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 pt-1">
+                        <button type="button" id="cancel-edit-btn" class="hidden py-3.5 px-4 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition active:scale-95">
+                            Cancelar
+                        </button>
+                        <button type="submit" id="submit-participant-btn"
+                            class="flex-1 py-3.5 px-6 rounded-2xl font-display font-bold text-white bg-havaianas-blue hover:bg-havaianas-darkBlue shadow-lg shadow-sky-200 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                            <span>Adicionar à Lista</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Card da Lista de Participantes -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-sky-900/5 border border-sky-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-800">
+                            Participantes (<span id="participant-count">0</span>)
+                        </h2>
+                        <p class="text-xs text-slate-500">Mínimo de 3 pessoas para realizar o sorteio</p>
+                    </div>
+                    <button type="button" id="clear-all-btn" class="hidden text-xs font-semibold text-red-500 hover:bg-red-50 px-3 py-2 rounded-xl transition">
+                        Limpar Tudo
+                    </button>
+                </div>
+
+                <!-- Estado Vazio -->
+                <div id="empty-state" class="text-center py-8 px-4 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200">
+                    <div class="text-4xl mb-2">🏖️</div>
+                    <p class="font-semibold text-slate-700 text-sm">Nenhum participante ainda</p>
+                    <p class="text-xs text-slate-500 mt-1">Cadastre a galera acima ou clique em "Carregar Exemplo" para testar.</p>
+                </div>
+
+                <!-- Lista Dinâmica -->
+                <ul id="participants-list" class="space-y-3"></ul>
+
+                <!-- Botão Principal de Sortear -->
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <button type="button" id="draw-btn" disabled
+                        class="w-full py-4 px-6 rounded-2xl font-display font-extrabold text-base sm:text-lg text-slate-900 bg-havaianas-yellow hover:bg-amber-400 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none shadow-lg shadow-amber-200/80 transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+                        <span>🎲 Realizar Sorteio Agora!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- PAINEL DE LINKS GERADOS APÓS O SORTEIO                            -->
+            <!-- ================================================================= -->
+            <div id="draw-results-section" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-sky-900/10 border-2 border-havaianas-turquoise animate-pop">
+                <div class="flex items-start justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-1.5">
+                            ✅ Sorteio Concluído!
+                        </span>
+                        <h2 class="font-display font-bold text-xl text-slate-800">
+                            Envie os Links no Celular
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            Cada link já contém o resultado secreto codificado. Envie no WhatsApp de cada participante!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Aviso Anti-Spoiler -->
+                <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3.5 mb-5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-xs text-sky-900">
+                        <span class="text-lg">🙈</span>
+                        <span>Os pares estão ocultos para você também poder brincar sem spoiler!</span>
+                    </div>
+                    <button type="button" id="toggle-spoilers-btn" class="shrink-0 text-xs font-bold text-havaianas-darkBlue underline hover:text-havaianas-blue py-1 px-2">
+                        Revelar todos
+                    </button>
+                </div>
+
+                <!-- Lista de Links Individuais -->
+                <div id="share-links-list" class="space-y-3"></div>
+
+                <!-- Botão Refazer Sorteio -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-center">
+                    <button type="button" id="redraw-btn" class="text-xs font-bold text-slate-500 hover:text-havaianas-coral flex items-center gap-1.5 py-2 px-4 rounded-xl hover:bg-red-50 transition">
+                        🔄 Refazer Sorteio (Gerar novos pares)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VISÃO 2: PARTICIPANTE (TELA DE REVELAÇÃO AO ABRIR O LINK NO CELULAR)  -->
+        <!-- ===================================================================== -->
+        <section id="participant-view" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl shadow-sky-900/10 border border-sky-100 text-center">
+                
+                <!-- Saudação Personalizada -->
+                <div class="inline-block bg-sky-50 text-havaianas-darkBlue font-bold text-xs px-3.5 py-1.5 rounded-full mb-3">
+                    Convite Secreto Exclusivo 🤫
+                </div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800">
+                    Olá, <span id="viewer-name" class="text-havaianas-blue">Participante</span>!
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-sm mx-auto">
+                    Chegou a hora de descobrir quem você tirou no <strong>Amigo Secreto de Havaianas</strong>!
+                </p>
+
+                <!-- Estado Oculto (Antes de clicar para revelar) -->
+                <div id="secret-hidden-box" class="my-8 p-6 rounded-3xl bg-gradient-to-br from-sky-50 to-amber-50 border-2 border-dashed border-sky-200">
+                    <div class="w-16 h-16 bg-white rounded-2xl shadow-md flex items-center justify-center text-3xl mx-auto mb-4">
+                        🎁
+                    </div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
+                        Certifique-se de que ninguém está olhando sua tela!
+                    </p>
+                    <button type="button" id="reveal-secret-btn"
+                        class="w-full py-4 px-6 rounded-2xl font-display font-extrabold text-base sm:text-lg text-slate-900 bg-havaianas-yellow hover:bg-amber-400 shadow-lg shadow-amber-200 transition active:scale-95 flex items-center justify-center gap-2">
+                        <span>👀 Revelar meu Amigo Secreto</span>
+                    </button>
+                </div>
+
+                <!-- Estado Revelado (Cartão com Nome, Numeração e Cor) -->
+                <div id="secret-revealed-box" class="hidden my-7 animate-pop">
+                    <div class="rounded-3xl bg-gradient-to-br from-havaianas-blue via-havaianas-turquoise to-sky-500 p-1 shadow-xl shadow-sky-200">
+                        <div class="bg-white rounded-[1.35rem] p-6">
+                            <span class="text-xs font-bold uppercase tracking-widest text-havaianas-coral">
+                                Você tirou:
+                            </span>
+                            <h3 id="drawn-friend-name" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1 mb-5 break-words">
+                                Nome do Amigo
+                            </h3>
+
+                            <!-- Detalhes da Havaiana -->
+                            <div class="grid grid-cols-2 gap-3 text-left">
+                                <!-- Numeração -->
+                                <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5">
+                                    <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800 uppercase mb-1">
+                                        <span>👣</span> Numeração
+                                    </div>
+                                    <p id="drawn-friend-size" class="font-display font-extrabold text-xl text-slate-900">
+                                        39/40
+                                    </p>
+                                </div>
+
+                                <!-- Cor Desejada -->
+                                <div class="bg-sky-50 border border-sky-200/80 rounded-2xl p-3.5">
+                                    <div class="flex items-center gap-1.5 text-xs font-bold text-sky-800 uppercase mb-1">
+                                        <span>🎨</span> Cor Desejada
+                                    </div>
+                                    <p id="drawn-friend-color" class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">
+                                        Azul Marinho
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-center gap-1.5">
+                                <span>📸</span> Tire um print para não esquecer na hora de comprar!
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="hide-secret-btn"
+                        class="mt-5 w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 transition active:scale-95">
+                        🙈 Esconder Novamente
+                    </button>
+                </div>
+
+                <!-- Rodapé da tela do participante -->
+                <div class="pt-4 border-t border-slate-100">
+                    <button type="button" id="go-to-organizer-btn"
+                        class="text-xs font-semibold text-havaianas-darkBlue hover:underline py-2">
+                        🩴 Quer organizar o seu próprio Amigo Secreto? Clique aqui
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * APLICATIVO: AMIGO SECRETO DE HAVAIANAS
+         * Arquitetura: Single-File Web App com codificação UTF-8 Base64 na URL
+         * ============================================================================
+         */
+
+        // Estado Global em Memória (com respaldo opcional na sessão/hash)
+        let participants = [];
+        let drawPairs = []; // Array de objetos: { giver: {...}, receiver: {...} }
+        let spoilersVisible = false;
+
+        // Referências de Elementos do DOM
+        const organizerView = document.getElementById('organizer-view');
+        const participantView = document.getElementById('participant-view');
+
+        const participantForm = document.getElementById('participant-form');
+        const formTitle = document.getElementById('form-title');
+        const editIdInput = document.getElementById('edit-id');
+        const nameInput = document.getElementById('input-name');
+        const sizeSelect = document.getElementById('select-size');
+        const customSizeInput = document.getElementById('input-custom-size');
+        const colorSelect = document.getElementById('select-color');
+        const customColorInput = document.getElementById('input-custom-color');
+        const submitParticipantBtn = document.getElementById('submit-participant-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const loadSampleBtn = document.getElementById('load-sample-btn');
+
+        const participantsListEl = document.getElementById('participants-list');
+        const participantCountEl = document.getElementById('participant-count');
+        const emptyStateEl = document.getElementById('empty-state');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const drawBtn = document.getElementById('draw-btn');
+
+        const drawResultsSection = document.getElementById('draw-results-section');
+        const shareLinksListEl = document.getElementById('share-links-list');
+        const toggleSpoilersBtn = document.getElementById('toggle-spoilers-btn');
+        const redrawBtn = document.getElementById('redraw-btn');
+
+        // Elementos da Visão do Participante
+        const viewerNameEl = document.getElementById('viewer-name');
+        const secretHiddenBox = document.getElementById('secret-hidden-box');
+        const secretRevealedBox = document.getElementById('secret-revealed-box');
+        const revealSecretBtn = document.getElementById('reveal-secret-btn');
+        const hideSecretBtn = document.getElementById('hide-secret-btn');
+        const drawnFriendNameEl = document.getElementById('drawn-friend-name');
+        const drawnFriendSizeEl = document.getElementById('drawn-friend-size');
+        const drawnFriendColorEl = document.getElementById('drawn-friend-color');
+        const goToOrganizerBtn = document.getElementById('go-to-organizer-btn');
+
+        // ============================================================================
+        // UTILITÁRIOS DE UI (TOASTS E MODAL DE CONFIRMAÇÃO)
+        // ============================================================================
+
+        /**
+         * Exibe uma notificação suave no topo da tela (substitui alert())
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: 'bg-emerald-600 text-white shadow-emerald-900/20',
+                error: 'bg-red-600 text-white shadow-red-900/20',
+                info: 'bg-slate-800 text-white shadow-slate-900/20'
+            };
+
+            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold text-center animate-pop pointer-events-auto`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+
+        /**
+         * Modal de confirmação customizado (substitui confirm())
+         */
+        function showConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const okBtn = document.getElementById('confirm-ok-btn');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                cancelBtn.onclick = null;
+                okBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            okBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        // ============================================================================
+        // CODIFICAÇÃO / DECODIFICAÇÃO SEGURA PARA LINKS PORTÁTEIS (UTF-8 BASE64)
+        // ============================================================================
+
+        /**
+         * Codifica um objeto JSON para Base64 URL-safe preservando acentos (UTF-8)
+         */
+        function encodePayload(dataObj) {
+            try {
+                const jsonStr = JSON.stringify(dataObj);
+                const utf8Bytes = new TextEncoder().encode(jsonStr);
+                let binary = '';
+                for (let i = 0; i < utf8Bytes.length; i++) {
+                    binary += String.fromCharCode(utf8Bytes[i]);
+                }
+                return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                console.error('Erro ao codificar link:', e);
+                return '';
+            }
+        }
+
+        /**
+         * Decodifica a string Base64 URL-safe de volta para objeto JSON
+         */
+        function decodePayload(encodedStr) {
+            try {
+                let base64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) {
+                    base64 += '=';
+                }
+                const binary = atob(base64);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                const jsonStr = new TextDecoder().decode(bytes);
+                return JSON.parse(jsonStr);
+            } catch (e) {
+                console.error('Erro ao decodificar link:', e);
+                return null;
+            }
+        }
+
+        /**
+         * Gera a URL completa para o participante abrir no celular
+         */
+        function buildParticipantLink(giverName, receiver) {
+            const payload = {
+                g: giverName,
+                n: receiver.name,
+                s: receiver.size,
+                c: receiver.color
+            };
+            const encoded = encodePayload(payload);
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            return `${baseUrl}#s=${encoded}`;
+        }
+
+        // ============================================================================
+        // ALGORITMO DE SORTEIO (DERANGEMENT / PERMUTAÇÃO CAÓTICA)
+        // ============================================================================
+
+        /**
+         * Garante matematicamente que:
+         * 1. Ninguém tira a si mesmo (p[i].id !== list[i].id)
+         * 2. Cada pessoa tira exatamente uma outra pessoa (sem repetições)
+         * 3. Distribuição uniformemente aleatória usando Fisher-Yates + validação
+         */
+        function generateDerangement(list) {
+            const n = list.length;
+            if (n < 3) return null;
+
+            let shuffled = [...list];
+            let isValid = false;
+            let attempts = 0;
+
+            // Embaralha até obter uma permutação sem pontos fixos (derangement)
+            while (!isValid && attempts < 1000) {
+                attempts++;
+                for (let i = n - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+
+                isValid = true;
+                for (let i = 0; i < n; i++) {
+                    if (shuffled[i].id === list[i].id) {
+                        isValid = false;
+                        break;
+                    }
+                }
+            }
+
+            // Fallback determinístico em ciclo caso o loop aleatório não convirja
+            if (!isValid) {
+                shuffled = [...list];
+                for (let i = n - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                const first = shuffled.shift();
+                shuffled.push(first);
+            }
+
+            return list.map((giver, index) => ({
+                giver: giver,
+                receiver: shuffled[index]
+            }));
+        }
+
+        // ============================================================================
+        // GERENCIAMENTO DE PARTICIPANTES E INTERFACE DO ORGANIZADOR
+        // ============================================================================
+
+        // Alterna campos customizados de tamanho e cor
+        sizeSelect.addEventListener('change', () => {
+            if (sizeSelect.value === 'custom') {
+                customSizeInput.classList.remove('hidden');
+                customSizeInput.focus();
+            } else {
+                customSizeInput.classList.add('hidden');
+            }
+        });
+
+        colorSelect.addEventListener('change', () => {
+            if (colorSelect.value === 'custom') {
+                customColorInput.classList.remove('hidden');
+                customColorInput.focus();
+            } else {
+                customColorInput.classList.add('hidden');
+            }
+        });
+
+        // Submissão do formulário (Adicionar ou Atualizar participante)
+        participantForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast('Por favor, digite o nome do participante.', 'error');
+                return;
+            }
+
+            const size = sizeSelect.value === 'custom'
+                ? customSizeInput.value.trim()
+                : sizeSelect.value;
+
+            if (!size) {
+                showToast('Informe a numeração da Havaiana.', 'error');
+                customSizeInput.focus();
+                return;
+            }
+
+            const color = colorSelect.value === 'custom'
+                ? customColorInput.value.trim()
+                : colorSelect.value;
+
+            if (!color) {
+                showToast('Informe a cor desejada.', 'error');
+                customColorInput.focus();
+                return;
+            }
+
+            const editingId = editIdInput.value;
+
+            // Evita nomes duplicados idênticos para não confundir nos links
+            const duplicate = participants.find(
+                p => p.name.toLowerCase() === name.toLowerCase() && p.id !== editingId
+            );
+            if (duplicate) {
+                showToast('Já existe um participante com este nome! Adicione um sobrenome.', 'error');
+                return;
+            }
+
+            if (editingId) {
+                // Atualizar existente
+                const idx = participants.findIndex(p => p.id === editingId);
+                if (idx !== -1) {
+                    participants[idx] = { id: editingId, name, size, color };
+                    showToast('Participante atualizado!', 'success');
+                }
+                resetForm();
+            } else {
+                // Adicionar novo
+                const newParticipant = {
+                    id: 'p_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                    name,
+                    size,
+                    color
+                };
+                participants.push(newParticipant);
+                showToast(`${name} adicionado(a)!`, 'success');
+                resetForm();
+            }
+
+            // Se já havia um sorteio gerado, invalida para evitar inconsistências
+            if (drawPairs.length > 0) {
+                drawPairs = [];
+                drawResultsSection.classList.add('hidden');
+                showToast('Lista alterada. Clique em "Realizar Sorteio" novamente.', 'info');
+            }
+
+            renderParticipants();
+        });
+
+        function resetForm() {
+            editIdInput.value = '';
+            nameInput.value = '';
+            sizeSelect.value = '37/38';
+            customSizeInput.value = '';
+            customSizeInput.classList.add('hidden');
+            colorSelect.value = 'Branca';
+            customColorInput.value = '';
+            customColorInput.classList.add('hidden');
+
+            formTitle.innerHTML = `<span class="w-8 h-8 rounded-xl bg-sky-100 text-havaianas-blue flex items-center justify-center text-base">➕</span> Adicionar Participante`;
+            submitParticipantBtn.innerHTML = `<span>Adicionar à Lista</span>`;
+            cancelEditBtn.classList.add('hidden');
+        }
+
+        cancelEditBtn.addEventListener('click', resetForm);
+
+        /**
+         * Prepara o formulário para editar um participante existente
+         */
+        function editParticipant(id) {
+            const p = participants.find(item => item.id === id);
+            if (!p) return;
+
+            editIdInput.value = p.id;
+            nameInput.value = p.name;
+
+            // Verifica se o tamanho existe nas opções padrão
+            const sizeOptions = Array.from(sizeSelect.options).map(o => o.value);
+            if (sizeOptions.includes(p.size) && p.size !== 'custom') {
+                sizeSelect.value = p.size;
+                customSizeInput.classList.add('hidden');
+            } else {
+                sizeSelect.value = 'custom';
+                customSizeInput.value = p.size;
+                customSizeInput.classList.remove('hidden');
+            }
+
+            // Verifica se a cor existe nas opções padrão
+            const colorOptions = Array.from(colorSelect.options).map(o => o.value);
+            if (colorOptions.includes(p.color) && p.color !== 'custom') {
+                colorSelect.value = p.color;
+                customColorInput.classList.add('hidden');
+            } else {
+                colorSelect.value = 'custom';
+                customColorInput.value = p.color;
+                customColorInput.classList.remove('hidden');
+            }
+
+            formTitle.innerHTML = `<span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-base">✏️</span> Editando ${escapeHtml(p.name)}`;
+            submitParticipantBtn.innerHTML = `<span>Salvar Alterações</span>`;
+            cancelEditBtn.classList.remove('hidden');
+
+            nameInput.focus();
+            participantForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /**
+         * Remove um participante da lista
+         */
+        function removeParticipant(id) {
+            participants = participants.filter(p => p.id !== id);
+            if (editIdInput.value === id) resetForm();
+
+            if (drawPairs.length > 0) {
+                drawPairs = [];
+                drawResultsSection.classList.add('hidden');
+            }
+
+            renderParticipants();
+            showToast('Participante removido.', 'info');
+        }
+
+        /**
+         * Escapa HTML para evitar XSS em entradas livres
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        /**
+         * Renderiza a lista de participantes cadastrados
+         */
+        function renderParticipants() {
+            participantCountEl.textContent = participants.length;
+            participantsListEl.innerHTML = '';
+
+            if (participants.length === 0) {
+                emptyStateEl.classList.remove('hidden');
+                clearAllBtn.classList.add('hidden');
+                drawBtn.disabled = true;
+                return;
+            }
+
+            emptyStateEl.classList.add('hidden');
+            clearAllBtn.classList.remove('hidden');
+            drawBtn.disabled = participants.length < 3;
+
+            participants.forEach((p) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition';
+                li.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <p class="font-display font-bold text-slate-800 text-sm sm:text-base truncate">
+                            ${escapeHtml(p.name)}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold bg-amber-100/80 text-amber-900 px-2.5 py-0.5 rounded-lg">
+                                👣 ${escapeHtml(p.size)}
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-xs font-semibold bg-sky-100/80 text-sky-900 px-2.5 py-0.5 rounded-lg">
+                                🎨 ${escapeHtml(p.color)}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editParticipant('${p.id}')" title="Editar"
+                            class="p-2.5 rounded-xl text-slate-500 hover:text-havaianas-blue hover:bg-white transition active:scale-90">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="removeParticipant('${p.id}')" title="Remover"
+                            class="p-2.5 rounded-xl text-slate-500 hover:text-red-500 hover:bg-white transition active:scale-90">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                participantsListEl.appendChild(li);
+            });
+        }
+
+        // Carregar lista de exemplo para teste rápido
+        loadSampleBtn.addEventListener('click', () => {
+            const sampleData = [
+                { id: 'ex_1', name: 'Camila Costa', size: '35/36', color: 'Branca' },
+                { id: 'ex_2', name: 'Lucas Mendes', size: '41/42', color: 'Azul Marinho' },
+                { id: 'ex_3', name: 'Fernanda Lima', size: '37/38', color: 'Rosa Ballet' },
+                { id: 'ex_4', name: 'Rafael Santos', size: '43/44', color: 'Preta' },
+                { id: 'ex_5', name: 'Juliana Alves', size: '37/38', color: 'Dourada' }
+            ];
+
+            const applySample = () => {
+                participants = sampleData;
+                drawPairs = [];
+                drawResultsSection.classList.add('hidden');
+                resetForm();
+                renderParticipants();
+                showToast('Lista de exemplo carregada!', 'success');
+            };
+
+            if (participants.length > 0) {
+                showConfirmModal(
+                    'Substituir lista atual?',
+                    'Isso substituirá os participantes atuais pela lista de exemplo.',
+                    applySample
+                );
+            } else {
+                applySample();
+            }
+        });
+
+        // Limpar toda a lista
+        clearAllBtn.addEventListener('click', () => {
+            showConfirmModal(
+                'Limpar todos os participantes?',
+                'Todos os nomes cadastrados e links gerados serão apagados.',
+                () => {
+                    participants = [];
+                    drawPairs = [];
+                    drawResultsSection.classList.add('hidden');
+                    resetForm();
+                    renderParticipants();
+                    showToast('Lista limpa!', 'info');
+                }
+            );
+        });
+
+        // ============================================================================
+        // EXECUÇÃO DO SORTEIO E COMPARTILHAMENTO WHATSAPP / COPIAR LINK
+        // ============================================================================
+
+        function executeDraw() {
+            if (participants.length < 3) {
+                showToast('Adicione pelo menos 3 participantes para sortear.', 'error');
+                return;
+            }
+
+            drawPairs = generateDerangement(participants);
+            spoilersVisible = false;
+            toggleSpoilersBtn.textContent = 'Revelar todos';
+
+            renderShareLinks();
+            drawResultsSection.classList.remove('hidden');
+            drawResultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Sorteio realizado com sucesso! 🎉', 'success');
+        }
+
+        drawBtn.addEventListener('click', executeDraw);
+
+        redrawBtn.addEventListener('click', () => {
+            showConfirmModal(
+                'Refazer o sorteio?',
+                'Novos pares serão gerados e os links antigos deixarão de valer.',
+                executeDraw
+            );
+        });
+
+        toggleSpoilersBtn.addEventListener('click', () => {
+            spoilersVisible = !spoilersVisible;
+            toggleSpoilersBtn.textContent = spoilersVisible ? 'Ocultar todos' : 'Revelar todos';
+            renderShareLinks();
+        });
+
+        /**
+         * Copia o texto/link para a área de transferência (compatível com iframes/mobile)
+         */
+        function copyToClipboard(text, buttonEl) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Link copiado! Agora é só colar e enviar.', 'success');
+                if (buttonEl) {
+                    const originalHTML = buttonEl.innerHTML;
+                    buttonEl.innerHTML = '✅ Copiado!';
+                    buttonEl.classList.add('bg-emerald-100', 'text-emerald-800');
+                    setTimeout(() => {
+                        buttonEl.innerHTML = originalHTML;
+                        buttonEl.classList.remove('bg-emerald-100', 'text-emerald-800');
+                    }, 2000);
+                }
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.', 'error');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        /**
+         * Renderiza os cartões de compartilhamento individual
+         */
+        function renderShareLinks() {
+            shareLinksListEl.innerHTML = '';
+
+            drawPairs.forEach((pair, index) => {
+                const personalLink = buildParticipantLink(pair.giver.name, pair.receiver);
+                const whatsappMessage = `Olá, *${pair.giver.name}*! 🩴☀️\n\nO sorteio do nosso *Amigo Secreto de Havaianas* já foi feito!\n\nToque no seu link secreto abaixo para descobrir quem você tirou, a numeração e a cor desejada:\n👉 ${personalLink}`;
+                const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3';
+
+                const spoilerHtml = spoilersVisible
+                    ? `<div class="mt-1.5 text-xs font-semibold text-emerald-800 bg-emerald-100/80 px-3 py-1.5 rounded-xl inline-block">
+                        🎁 Tirou: <strong>${escapeHtml(pair.receiver.name)}</strong> (${escapeHtml(pair.receiver.size)} • ${escapeHtml(pair.receiver.color)})
+                       </div>`
+                    : `<div class="mt-1 text-xs text-slate-400 font-medium">
+                        🔒 Amigo secreto oculto
+                       </div>`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="font-display font-bold text-slate-800 text-base">
+                                ${escapeHtml(pair.giver.name)}
+                            </p>
+                            ${spoilerHtml}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"
+                            class="py-3 px-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#1ebe5d] shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5 text-center">
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+
+                        <button type="button" id="copy-btn-${index}"
+                            class="py-3 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition active:scale-95 flex items-center justify-center gap-1.5">
+                            <span>📋 Copiar Link</span>
+                        </button>
+                    </div>
+                `;
+
+                shareLinksListEl.appendChild(card);
+
+                const copyBtn = document.getElementById(`copy-btn-${index}`);
+                copyBtn.addEventListener('click', () => copyToClipboard(personalLink, copyBtn));
+            });
+        }
+
+        // ============================================================================
+        // ROTEAMENTO E TELA DO PARTICIPANTE (ACESSO PELO LINK NO CELULAR)
+        // ============================================================================
+
+        function checkUrlForSecret() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#s=')) {
+                const encodedData = hash.substring(3);
+                const decoded = decodePayload(encodedData);
+
+                if (decoded && decoded.g && decoded.n && decoded.s && decoded.c) {
+                    // Exibe a visão exclusiva do participante
+                    organizerView.classList.add('hidden');
+                    participantView.classList.remove('hidden');
+
+                    viewerNameEl.textContent = decoded.g;
+                    drawnFriendNameEl.textContent = decoded.n;
+                    drawnFriendSizeEl.textContent = decoded.s;
+                    drawnFriendColorEl.textContent = decoded.c;
+
+                    // Garante que o resultado comece oculto para evitar olhares curiosos
+                    secretHiddenBox.classList.remove('hidden');
+                    secretRevealedBox.classList.add('hidden');
+                    return;
+                } else {
+                    showToast('Link inválido ou corrompido.', 'error');
+                }
+            }
+
+            // Caso contrário, exibe a tela do organizador
+            participantView.classList.add('hidden');
+            organizerView.classList.remove('hidden');
+        }
+
+        // Interações da tela do participante
+        revealSecretBtn.addEventListener('click', () => {
+            secretHiddenBox.classList.add('hidden');
+            secretRevealedBox.classList.remove('hidden');
+        });
+
+        hideSecretBtn.addEventListener('click', () => {
+            secretRevealedBox.classList.add('hidden');
+            secretHiddenBox.classList.remove('hidden');
+        });
+
+        goToOrganizerBtn.addEventListener('click', () => {
+            history.pushState('', document.title, window.location.pathname + window.location.search);
+            checkUrlForSecret();
+        });
+
+        // Monitora mudanças na URL (hash) e inicializa o app
+        window.addEventListener('hashchange', checkUrlForSecret);
+        window.addEventListener('DOMContentLoaded', () => {
+            renderParticipants();
+            checkUrlForSecret();
+        });
+    </script>
+</body>
+</html>
